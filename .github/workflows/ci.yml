@@ -258,10 +258,23 @@ jobs:
       # adapt: no source change, `make test` green, 7503 as pinned. The pin
       # moves so that the floor this repository states is the family's
       # current tag (SHACL-T-0047).
+      #
+      # `v0.10.1` (2026-12-02): a test-only release, and the library is
+      # byte-identical to `v0.10.0` — no source, format or API change, and
+      # nothing in this repository moves. The record's own tests follow Odin
+      # `dev-2026-12`, where `core:encoding/hex.decode` answers an `Error`
+      # rather than a `bool`, and its `make test` stops running `odin test`
+      # on `record/ingest`, which has no tests and which `dev-2026-12`
+      # refuses. **This bump is not only floor hygiene**: `_test.odin` is a
+      # naming convention in Odin, not a build tag, so `record/encode_test.odin`
+      # is part of package `record` in this repository's compilation — under
+      # `dev-2026-12`, `v0.10.0` fails `make check` and `make test` at the
+      # first package, `shacl`, on that file. Verified locally against both
+      # tags: `v0.10.0` red, `v0.10.1` green, 182 tests and 7503 as pinned.
       - uses: actions/checkout@v5
         with:
           repository: odin-rdf/odin-rdf-record
-          ref: v0.10.0
+          ref: v0.10.1
           path: odin-rdf-record
 
       - uses: laytan/setup-odin@v2
