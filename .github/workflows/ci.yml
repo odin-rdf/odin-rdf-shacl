@@ -271,10 +271,26 @@ jobs:
       # `dev-2026-12`, `v0.10.0` fails `make check` and `make test` at the
       # first package, `shacl`, on that file. Verified locally against both
       # tags: `v0.10.0` red, `v0.10.1` green, 182 tests and 7503 as pinned.
+      #
+      # `v0.11.0` (2026-12-06): an API change, not a format change — the log
+      # format is still 2 and a `v0.10.1` store reads and writes identically.
+      # The format's version is public as `LOG_FORMAT_VERSION`, and a segment
+      # whose header is sound but carries another version is refused as the
+      # new `Open_Error.Version_Mismatch` rather than as the damaged header
+      # `.Bad_Header`. The new member sits after `.Bad_Header`, not at the end
+      # of the enum, so the one thing that could break is an exhaustive
+      # `switch` on `Open_Error`, and there is none here: every `store_open`
+      # in this repository is over the memory seam and compares its error
+      # with `.None`, and nothing reads `.Bad_Header` at all. This engine
+      # keeps no store across releases, so it holds no `#assert` on
+      # `LOG_FORMAT_VERSION` either; that belongs to an application that
+      # does. No source change, `make check` and `make test` green, 182 tests
+      # and 7503 as pinned. The pin moves so that the floor this repository
+      # states is the family's current tag.
       - uses: actions/checkout@v5
         with:
           repository: odin-rdf/odin-rdf-record
-          ref: v0.10.1
+          ref: v0.11.0
           path: odin-rdf-record
 
       - uses: laytan/setup-odin@v2
