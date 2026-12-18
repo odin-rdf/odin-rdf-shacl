@@ -12,11 +12,10 @@
 # The platform matrix is the family's. It used to be load-bearing for
 # linkage — `shacl/kvstore` linked the LMDB archives odin-rdf-store vendored
 # per platform — and with the SHACL-I-0004 port there is no native code in
-# any link. What the three runners prove now is that the record store
-# compiles everywhere this repository is built (its posix `File_Ops` is
-# `#+build linux, darwin`; Windows compiles the package without it) and that
-# the suites, which open every store over the platform-free memory seam, run
-# identically on each.
+# any link. It ran three runners, then two once Windows left (2026-09-01,
+# below), and is Linux alone since macOS left (2026-12-18, below): the
+# suites open every store over the record's platform-free memory seam, so a
+# second runner would run the same thing again.
 name: CI
 
 # Documentation-only commits do not run this workflow. More than half the
@@ -63,10 +62,18 @@ concurrency:
 jobs:
   test:
     strategy:
-      # One platform failing should not hide the others' results.
+      # One runner today; fail-fast stays off so that a leg added later
+      # cannot hide another's results.
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        os: [ubuntu-latest]
+        # **macOS was dropped on 2026-12-18**, the owner's decision for the
+        # family: a macOS runner bills about ten times a Linux one. darwin is
+        # still supported — it is the record's development platform — and
+        # nothing here is platform-specific: no native code is linked, and
+        # every store a test opens is over the memory seam.
+        # 2026-12-18: darwin is covered by maintainers' local `make test`, not CI.
+        #
         # Windows used to run one `Term_ID` width where the others ran two,
         # to halve a job that was paying LMDB's link time twelve times over.
         # The width matrix left with odin-rdf-store (SHACL-T-0033) — record's

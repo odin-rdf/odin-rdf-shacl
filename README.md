@@ -187,7 +187,7 @@ make help    # list targets
 There is no id width to choose. The record's ids are fixed by design (its
 inline term encoding is frozen at first write), so the `Term_ID` matrix the old
 store's build-time width imposed on this repository's suite is gone, and every
-CI runner runs the same `make test`. `make check` ends with a style rule the
+platform runs the same `make test`. `make check` ends with a style rule the
 vet cannot express: an import alias that repeats the last path component
 (`import rdf "rdf:rdf"`) fails the build, because Odin already binds that name
 and the alias says nothing. `make bench` builds twice because read counting is
@@ -376,7 +376,7 @@ defer record.store_close(&db)
 ```
 
 Nothing to name, make unique, or clean up, and it is allocator-backed rather
-than filesystem-backed, which is how the suites run on every CI runner without
+than filesystem-backed, which is how the suites run in CI without
 leaving a directory behind. Every snapshot must be released before `store_close`; the
 record asserts it. A `Mem_FS` must stay where it is for the store's lifetime
 (the writer holds a pointer to it), so open the store in the scope that owns
